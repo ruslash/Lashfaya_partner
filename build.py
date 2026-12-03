@@ -1,10 +1,12 @@
-"""Собирает index.html из content.md и about.html из about.md.
-## Раздел        — заголовок раздела
-@info            — сразу после заголовка: следующий текст показывается как инфо-блок без кнопки
-=== Название     — карточка с кнопкой «Скопировать»
+"""Собирает index.html: стартовая страница с плитками, каждая плитка открывает свой раздел.
+content.md  - материалы для приглашения (первая группа плиток)
+about.md    - информация о конференции (вторая группа плиток)
+## Раздел        - плитка и её раздел
+@info            - сразу после заголовка: инфо-блок без кнопки
+=== Название     - карточка с кнопкой «Скопировать»
+!img файл        - картинка
 **жирный**, _курсив_, [текст](url). В карточках с «WhatsApp» в названии * и _ остаются как есть."""
 import html, re
-
 
 
 def fmt(s, raw=False):
@@ -20,22 +22,22 @@ def fmt(s, raw=False):
 
 def body(text, raw=False):
     paras = [p.strip('\n') for p in text.strip().split('\n\n') if p.strip()]
+
     def one(p):
         if p.startswith('!img '):
-            return f'<img src="{html.escape(p[5:].strip())}" alt="" style="display:block;width:100%;max-width:320px;border-radius:12px;margin:4px 0">'
+            return f'<img src="{html.escape(p[5:].strip())}" alt="" class="pic">'
         return fmt(p, raw).replace('\n', '<br>')
     return '<br><br>'.join(one(p) for p in paras)
 
 
-def build(src, fname, h1, sub, nav_links):
-    out, nav = [], []
+def sections(src, prefix):
+    res = []
     for i, sec in enumerate(re.split(r'^## ', src, flags=re.M)):
         if not sec.strip():
             continue
         title, _, rest = sec.partition('\n')
-        sid = f's{i}'
-        nav.append(f'<a href="#{sid}">{html.escape(title.strip())}</a>')
-        out.append(f'<h2 id="{sid}">{html.escape(title.strip())}</h2>')
+        title = title.strip()
+        out = []
         rest = rest.strip('\n')
         if rest.startswith('@info'):
             info, _, rest = rest[5:].partition('\n=== ')
@@ -49,55 +51,81 @@ def build(src, fname, h1, sub, nav_links):
             out.append(f'<div class="lbl">{html.escape(ct.strip())}</div>'
                        f'<button class="cp" onclick="cp(this)">📋 Скопировать</button>'
                        f'<div class="post">{body(cb, raw)}</div>')
-
-    page = f'''<!doctype html>
-    <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{h1} · ЛэшФая</title>
-    <style>
-    :root{{--bg:#140a0c;--card:#22131a;--ink:#f6ece4;--mute:#bfa89a;--gold:#d9b273;--line:#3a2229}}
-    *{{box-sizing:border-box}}
-    body{{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,system-ui,sans-serif;font-size:17px;line-height:1.5}}
-    .wrap{{max-width:600px;margin:0 auto;padding:24px 16px 60px}}
-    .hero{{text-align:center;padding:24px 0 8px}}
-    .hero .k{{color:var(--gold);letter-spacing:.2em;font-size:12px;text-transform:uppercase}}
-    .hero h1{{font-size:30px;margin:8px 0;color:var(--gold);font-weight:700}}
-    .hero p{{color:var(--mute);margin:0}}
-    nav{{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}}
-    nav a{{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px;background:var(--card)}}
-    h2{{color:var(--gold);font-size:22px;margin:36px 0 12px;scroll-margin-top:12px}}
-    .info,.post{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}}
-    .post{{margin:0 0 24px}}
-    .lbl{{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}}
-    .cp{{display:block;width:100%;padding:14px;margin:0 0 10px;border:0;border-radius:12px;background:var(--gold);color:#1a0d10;font-size:16px;font-weight:700}}
-    .cp.ok{{background:#6fbf73}}
-    a{{color:var(--gold)}}
-    a.big{{display:block;text-align:center;background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:14px;margin:16px 0;font-weight:700;text-decoration:none}}
-    .contacts{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}}
-    .foot{{text-align:center;color:var(--mute);font-size:13px;margin-top:40px}}
-    </style></head><body><div class="wrap">
-    <div class="hero"><div class="k">ЛэшФая 2027 · 14-15 января · Москва</div><h1>{h1}</h1>
-    <p>{sub}</p></div>
-    {nav_links}
-    <nav>{"".join(nav)}</nav>
-    {"".join(out)}
-    <div class="foot">Вопросы по партнёрской программе: напиши «ПАРТНЁР» @dima_golubar 💎</div>
-    </div>
-    <script>
-    function done(b){{var t=b.textContent;b.textContent='✅ Скопировано';b.classList.add('ok');setTimeout(function(){{b.textContent=t;b.classList.remove('ok')}},1800)}}
-    function sel(el){{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{{document.execCommand('copy')}}catch(e){{}}s.removeAllRanges()}}
-    function cp(b){{if(b.classList.contains('ok'))return;var el=b.nextElementSibling;if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){{navigator.clipboard.write([new ClipboardItem({{'text/html':new Blob([el.innerHTML],{{type:'text/html'}}),'text/plain':new Blob([el.innerText],{{type:'text/plain'}})}})]).then(function(){{done(b)}},function(){{sel(el);done(b)}})}}else{{sel(el);done(b)}}}}
-    </script></body></html>
-    '''
-    open(fname, 'w', encoding='utf-8').write(page)
-    print(fname, len(out), 'blocks')
+        emoji, _, name = title.partition(' ')
+        res.append((f'{prefix}{i}', emoji, name, ''.join(out)))
+    return res
 
 
-TOP = ('<div class="contacts">📢 Официальный Телеграм-канал: <a href="https://t.me/lashfaya" target="_blank">t.me/lashfaya</a><br>'
-       '🌐 Сайт: <a href="http://lashfire.tilda.ws/" target="_blank">lashfire.tilda.ws</a><br>'
-       '💬 Связь с нами: <a href="https://t.me/dima_golubar" target="_blank">@dima_golubar</a></div>')
-build(open('content.md', encoding='utf-8').read(), 'index.html', 'Партнёрам ЛэшФая',
-      'Всё для приглашения коллег в одном месте. Нажимай «Скопировать» и отправляй: выделения сохранятся.',
-      TOP + '<a class="big" href="about.html">📖 Вся информация о конференции: программа, спикеры, тарифы →</a>')
-build(open('about.md', encoding='utf-8').read(), 'about.html', 'О конференции',
-      'Если коллега просит подробности, бери тексты отсюда. Нажимай «Скопировать» и отправляй.',
-      '<a class="big" href="index.html">← Назад к материалам партнёра</a>' + TOP)
+A = sections(open('content.md', encoding='utf-8').read(), 'm')
+B = sections(open('about.md', encoding='utf-8').read(), 'c')
+
+
+def tiles(lst):
+    return ''.join(f'<a class="tile" href="#{sid}"><span class="e">{e}</span><span class="t">{html.escape(n)}</span></a>'
+                   for sid, e, n, _ in lst)
+
+
+BACK = '<a class="back" href="#">← Ко всем разделам</a>'
+panels = ''.join(f'<section class="panel" id="{sid}">{BACK}<h2>{e} {html.escape(n)}</h2>{content}{BACK}</section>'
+                 for sid, e, n, content in A + B)
+
+CONTACTS = ('<div class="contacts">📢 Официальный Телеграм-канал: <a href="https://t.me/lashfaya" target="_blank">t.me/lashfaya</a><br>'
+            '🌐 Сайт: <a href="http://lashfire.tilda.ws/" target="_blank">lashfire.tilda.ws</a><br>'
+            '💬 Связь с нами: <a href="https://t.me/dima_golubar" target="_blank">@dima_golubar</a></div>')
+
+page = f'''<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Партнёрам ЛэшФая</title>
+<style>
+:root{{--bg:#140a0c;--card:#22131a;--ink:#f6ece4;--mute:#bfa89a;--gold:#d9b273;--line:#3a2229}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,system-ui,sans-serif;font-size:17px;line-height:1.5}}
+.wrap{{max-width:640px;margin:0 auto;padding:20px 16px 60px}}
+.hero{{text-align:center;padding:20px 0 4px}}
+.hero .k{{color:var(--gold);letter-spacing:.2em;font-size:12px;text-transform:uppercase}}
+.hero h1{{font-size:30px;margin:8px 0;color:var(--gold);font-weight:700}}
+.hero p{{color:var(--mute);margin:0}}
+h3{{color:var(--gold);font-size:15px;text-transform:uppercase;letter-spacing:.12em;margin:28px 0 12px}}
+.grid{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+.tile{{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:112px;background:linear-gradient(160deg,#2c1820,#1d0f14);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.3}}
+.tile:active{{border-color:var(--gold)}}
+.tile .e{{font-size:28px}}
+.panel{{display:none}}
+body.open .home{{display:none}}
+.panel.show{{display:block}}
+.back{{display:block;text-align:center;background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:12px;margin:8px 0 16px;font-weight:700;text-decoration:none;color:var(--gold)}}
+h2{{color:var(--gold);font-size:24px;margin:8px 0 16px}}
+.info,.post{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 24px}}
+.lbl{{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}}
+.cp{{display:block;width:100%;padding:14px;margin:0 0 10px;border:0;border-radius:12px;background:var(--gold);color:#1a0d10;font-size:16px;font-weight:700}}
+.cp.ok{{background:#6fbf73}}
+.pic{{display:block;width:100%;max-width:320px;border-radius:12px;margin:4px 0}}
+a{{color:var(--gold)}}
+.contacts{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0 0;font-size:15px}}
+.foot{{text-align:center;color:var(--mute);font-size:13px;margin-top:40px}}
+</style></head><body><div class="wrap">
+<div class="home">
+<div class="hero"><div class="k">ЛэшФая 2027 · 14-15 января · Москва</div><h1>Партнёрам ЛэшФая</h1>
+<p>Выбери раздел. Внутри тексты с кнопкой «Скопировать»: выделения сохранятся.</p></div>
+{CONTACTS}
+<h3>Материалы для приглашения</h3>
+<div class="grid">{tiles(A)}</div>
+<h3>Информация о конференции</h3>
+<div class="grid">{tiles(B)}</div>
+</div>
+{panels}
+<div class="foot">Вопросы по партнёрской программе: напиши «ПАРТНЁР» @dima_golubar 💎</div>
+</div>
+<script>
+function route(){{var id=location.hash.slice(1);var on=false;document.querySelectorAll('.panel').forEach(function(p){{var s=p.id===id;p.classList.toggle('show',s);if(s)on=true}});
+document.body.classList.toggle('open',on);window.scrollTo(0,0)}}
+window.addEventListener('hashchange',route);route();
+document.querySelectorAll('a.back').forEach(function(a){{a.addEventListener('click',function(e){{e.preventDefault();history.pushState('',document.title,location.pathname);route()}})}});
+function done(b){{var t=b.textContent;b.textContent='✅ Скопировано';b.classList.add('ok');setTimeout(function(){{b.textContent=t;b.classList.remove('ok')}},1800)}}
+function sel(el){{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{{document.execCommand('copy')}}catch(e){{}}s.removeAllRanges()}}
+function cp(b){{if(b.classList.contains('ok'))return;var el=b.nextElementSibling;if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){{navigator.clipboard.write([new ClipboardItem({{'text/html':new Blob([el.innerHTML],{{type:'text/html'}}),'text/plain':new Blob([el.innerText],{{type:'text/plain'}})}})]).then(function(){{done(b)}},function(){{sel(el);done(b)}})}}else{{sel(el);done(b)}}}}
+</script></body></html>
+'''
+open('index.html', 'w', encoding='utf-8').write(page)
+open('about.html', 'w', encoding='utf-8').write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>ЛэшФая</title>')
+print(len(A), len(B), 'tiles')
