@@ -71,7 +71,7 @@ panels = ''.join(f'<section class="panel" id="{sid}">{BACK}<h2>{e} {html.escape(
 
 CONTACTS = ('<div class="contacts">📢 Официальный Телеграм-канал: <a href="https://t.me/lashfaya" target="_blank">t.me/lashfaya</a><br>'
             '🌐 Сайт: <a href="http://lashfire.tilda.ws/" target="_blank">lashfire.tilda.ws</a><br>'
-            '💬 Связь с нами: <a href="https://t.me/dima_golubar" target="_blank">@dima_golubar</a></div>')
+            '💬 Связь с нами: <a href="https://t.me/dima_golubar" target="_blank">https://t.me/dima_golubar</a></div>')
 
 page = f'''<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -115,7 +115,7 @@ a{{color:var(--gold)}}
 <div class="grid">{tiles(B)}</div>
 </div>
 {panels}
-<div class="foot">Вопросы по партнёрской программе: напиши «ПАРТНЁР» @dima_golubar 💎</div>
+<div class="foot">Вопросы по партнёрской программе: напиши «ПАРТНЁР» <a href="https://t.me/dima_golubar" target="_blank">https://t.me/dima_golubar</a> 💎</div>
 </div>
 <script>
 function route(){{var id=location.hash.slice(1);var on=false;document.querySelectorAll('.panel').forEach(function(p){{var s=p.id===id;p.classList.toggle('show',s);if(s)on=true}});
