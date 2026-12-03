@@ -10,7 +10,7 @@ src = open('content.md', encoding='utf-8').read()
 
 def fmt(s, raw=False):
     s = html.escape(s, quote=False)
-    s = re.sub(r'\[(.+?)\]\((https?://[^)\s]+)\)', r'<a href="\2" target="_blank">\1</a>', s)
+    s = re.sub(r'\[(.+?)\]\(([^)\s]+)\)', r'<a href="\2" target="_blank">\1</a>', s)
     s = re.sub(r'(?<!["=>])(https?://[^\s<]+)', r'<a href="\1" target="_blank">\1</a>', s)
     if raw:
         return s
