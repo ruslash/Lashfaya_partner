@@ -61,7 +61,7 @@ B = sections(open('about.md', encoding='utf-8').read(), 'c')
 
 
 def tiles(lst):
-    return ''.join(f'<a class="tile" href="#{sid}"><span class="e">{e}</span><span class="t">{html.escape(n)}</span></a>'
+    return ''.join(f'<a class="tile{" must" if "Обязательно" in n else ""}" href="#{sid}"><span class="e">{e}</span><span class="t">{html.escape(n)}</span></a>'
                    for sid, e, n, _ in lst)
 
 
@@ -90,6 +90,7 @@ h3{{color:var(--gold);font-size:15px;text-transform:uppercase;letter-spacing:.12
 .tile{{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:112px;background:linear-gradient(160deg,#2c1820,#1d0f14);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.3}}
 .tile:active{{border-color:var(--gold)}}
 .tile .e{{font-size:28px}}
+.tile.must{{grid-column:1/-1;min-height:96px;border:1px solid var(--gold);background:linear-gradient(160deg,#3a1d26,#22111a)}}
 .panel{{display:none}}
 body.open .home{{display:none}}
 .panel.show{{display:block}}
