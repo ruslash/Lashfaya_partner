@@ -21,7 +21,11 @@ def fmt(s, raw=False):
 
 def body(text, raw=False):
     paras = [p.strip('\n') for p in text.strip().split('\n\n') if p.strip()]
-    return '<br><br>'.join(fmt(p, raw).replace('\n', '<br>') for p in paras)
+    def one(p):
+        if p.startswith('!img '):
+            return f'<img src="{html.escape(p[5:].strip())}" alt="" style="display:block;width:100%;max-width:320px;border-radius:12px;margin:4px 0">'
+        return fmt(p, raw).replace('\n', '<br>')
+    return '<br><br>'.join(one(p) for p in paras)
 
 
 out, nav = [], []
