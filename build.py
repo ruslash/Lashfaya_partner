@@ -6,7 +6,7 @@ about.md    - информация о конференции (вторая гр�
 === Название     - карточка с кнопкой «Скопировать»
 !img файл        - картинка
 **жирный**, _курсив_, [текст](url). В карточках с «WhatsApp» в названии * и _ остаются как есть."""
-import html, re
+import html, re, os
 
 
 def fmt(s, raw=False):
@@ -24,6 +24,10 @@ def body(text, raw=False):
     paras = [p.strip('\n') for p in text.strip().split('\n\n') if p.strip()]
 
     def one(p):
+        if p.startswith('!gallery '):
+            d = p[9:].strip()
+            fs = sorted(f for f in os.listdir(d) if f.endswith('.jpg'))
+            return '<div class="gal">' + ''.join(f'<a href="{d}/{f}" target="_blank"><img loading="lazy" src="{d}/{f}" alt=""></a>' for f in fs) + '</div>'
         if p.startswith('!img '):
             return f'<img src="{html.escape(p[5:].strip())}" alt="" class="pic">'
         return fmt(p, raw).replace('\n', '<br>')
@@ -96,6 +100,8 @@ h3{{color:var(--gold);font-size:15px;text-transform:uppercase;letter-spacing:.12
 .tile{{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:112px;background:linear-gradient(160deg,#2c1820,#1d0f14);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.3}}
 .tile:active{{border-color:var(--gold)}}
 .tile .e{{font-size:28px}}
+.gal{{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0}}
+.gal img{{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}}
 .paybtn{{display:block;text-align:center;background:var(--gold);color:#1a0d10;border-radius:14px;padding:14px;margin:0 0 16px;font-weight:700;text-decoration:none}}
 .tile small{{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:4px}}
 .tile.must{{grid-column:1/-1;min-height:96px;border:1px solid var(--gold);background:linear-gradient(160deg,#3a1d26,#22111a)}}
