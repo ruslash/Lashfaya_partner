@@ -100,7 +100,7 @@
 👉 https://instagram.com/kabardinceva_lash
 
 ✨ **Светлана Сариева:** автор собственных эффектов и уникальной методологии их создания
-👉 https://instagram.com/sarieva_sv
+👉 https://instagram.com/sv_sarieva
 
 📈 **Татьяна Науменко:** автор системы 2Пи по сбору групп учеников через Авито
 👉 https://instagram.com/naumenko.lash.star
