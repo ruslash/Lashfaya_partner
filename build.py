@@ -131,9 +131,11 @@ function sel(el){{var r=document.createRange();r.selectNodeContents(el);var s=wi
 function cp(b){{if(b.classList.contains('ok'))return;var el=b.nextElementSibling;if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){{navigator.clipboard.write([new ClipboardItem({{'text/html':new Blob([el.innerHTML],{{type:'text/html'}}),'text/plain':new Blob([el.innerText],{{type:'text/plain'}})}})]).then(function(){{done(b)}},function(){{sel(el);done(b)}})}}else{{sel(el);done(b)}}}}
 </script></body></html>
 '''
-open('index.html', 'w', encoding='utf-8').write(page('Партнёрам ЛэшФая', 'Выбери раздел. Внутри тексты с кнопкой «Скопировать»: выделения сохранятся.',
-    f'<h3>Материалы для приглашения</h3><div class="grid">{tiles(A)}</div><h3>Информация о конференции</h3><div class="grid">{tiles(B)}</div>', A + B))
-open('uchastnicam.html', 'w', encoding='utf-8').write(page('Участницам ЛэшФая', 'Всё важное о конференции в одном месте. Выбери раздел 👇',
+P=page('Партнёрам ЛэшФая', 'Выбери раздел. Внутри тексты с кнопкой «Скопировать»: выделения сохранятся.',
+    f'<h3>Материалы для приглашения</h3><div class="grid">{tiles(A)}</div><h3>Информация о конференции</h3><div class="grid">{tiles(B)}</div>', A + B)
+open('index.html', 'w', encoding='utf-8').write(P)
+open('partner.html', 'w', encoding='utf-8').write(P)
+open('info.html', 'w', encoding='utf-8').write(page('Участницам ЛэшФая', 'Всё важное о конференции в одном месте. Выбери раздел 👇',
     f'<div class="grid">{tiles(C)}</div>', C, 'Вопросы о конференции: <a href="https://t.me/dima_golubar" target="_blank">https://t.me/dima_golubar</a> 💎'))
 open('about.html', 'w', encoding='utf-8').write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>ЛэшФая</title>')
 print(len(A), len(B), len(C), 'tiles')
