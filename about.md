@@ -46,64 +46,64 @@
 Это спикеры, которые уже подтвердили своё участие. И это только часть: список будет пополняться 👀
 
 👑 **Ирина Андреева:** легенда Lash-индустрии, основатель Beautylook
-👉 instagram.com/irinabeautylook
+👉 https://instagram.com/irinabeautylook
 
 💎 **Екатерина Химич:** один из лучших специалистов по носке в Lash-индустрии
-👉 instagram.com/lash_bloger
+👉 https://instagram.com/lash_bloger
 
 💼 **Ксения Лычагина:** экс-маркетинг-директор Cartier, BVLGARI, ВТБ, Mone, эксперт Forbes и Первого канала
-👉 instagram.com/ksushalych
+👉 https://instagram.com/ksushalych
 
 🏢 **Кирилл Белов:** крупнейшая сеть студий ресниц в мире Анны Ключко
-👉 instagram.com/kirill_whyte
+👉 https://instagram.com/kirill_whyte
 
 💡 **Мария Потапчик:** тренер №1 в мире по LED
-👉 instagram.com/mashapotapchik
+👉 https://instagram.com/mashapotapchik
 
 🚀 **Дмитрий Голубарь:** одна из крупнейших онлайн-школ в ресницах и крупнейшая Lash-студия России
-👉 instagram.com/dima_golubar
+👉 https://instagram.com/dima_golubar
 
 💰 **Алёна Сабанова:** самый дорогой Lash-мастер России
-👉 instagram.com/alenasabanova
+👉 https://instagram.com/alenasabanova
 
 🎬 **Анастасия Четверикова:** блогер, бренд-стратег известных людей, второй режиссёр фильмов «Холоп» и «Серебряные коньки»
-👉 instagram.com/na_kozhe
+👉 https://instagram.com/na_kozhe
 
 📱 **Наталья Голубарь:** топ-тренер по Reels в Lash
-👉 instagram.com/golubarr
+👉 https://instagram.com/golubarr
 
 🧠 **Алёна Невструева:** бизнес-психолог №1 в Lash-индустрии
-👉 instagram.com/nevstrueva_alena_vega
+👉 https://instagram.com/nevstrueva_alena_vega
 
 💍 **Валерия Фатуллаева:** основатель бренда One Diamond, один из самых востребованных тренеров
-👉 instagram.com/llash_boss
+👉 https://instagram.com/llash_boss
 
 ⭐️ **Юлия Калинина:** один из самых востребованных тренеров по ресницам в мире
-👉 instagram.com/kalinina_lash
+👉 https://instagram.com/kalinina_lash
 
 ⚖️ **Роман Логвин:** юрист №1 в бьюти-сфере
-👉 instagram.com/lawgvin_r
+👉 https://instagram.com/lawgvin_r
 
 📸 **Светлана Хайитбаева:** топ-тренер по съёмке дорогого контента в Lash
-👉 instagram.com/sveta_lashprofi
+👉 https://instagram.com/sveta_lashprofi
 
 🎯 **Валерия Кузнецова:** таргетолог №1 по VK в бьюти
-👉 instagram.com/valeriyakuznetsovaa
+👉 https://instagram.com/valeriyakuznetsovaa
 
 🌍 **Екатерина Санатуллина:** топ-тренер Pro Взгляд с ученицами в 16 странах
-👉 instagram.com/sanatullina_pro_lash
+👉 https://instagram.com/sanatullina_pro_lash
 
 ⏱ **Наталья Жаворонок:** один из лучших тренеров по скорости наращивания в России
-👉 instagram.com/natasha_zhavoronok
+👉 https://instagram.com/natasha_zhavoronok
 
 🎓 **Диана Кабардинцева:** один из самых востребованных преподавателей России, 3 000+ учениц
-👉 instagram.com/kabardinceva_lash
+👉 https://instagram.com/kabardinceva_lash
 
 ✨ **Светлана Сариева:** автор собственных эффектов и уникальной методологии их создания
-👉 instagram.com/sv_sarieva
+👉 https://instagram.com/sv_sarieva
 
 📈 **Татьяна Науменко:** автор системы 2Пи по сбору групп учеников через Авито
-👉 instagram.com/naumenko.lash.star
+👉 https://instagram.com/naumenko.lash.star
 
 И это ещё не все! Скоро объявим новых спикеров 👀
 
