@@ -96,6 +96,7 @@ h3{{color:var(--gold);font-size:15px;text-transform:uppercase;letter-spacing:.12
 .tile{{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:112px;background:linear-gradient(160deg,#2c1820,#1d0f14);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.3}}
 .tile:active{{border-color:var(--gold)}}
 .tile .e{{font-size:28px}}
+.paybtn{{display:block;text-align:center;background:var(--gold);color:#1a0d10;border-radius:14px;padding:14px;margin:0 0 16px;font-weight:700;text-decoration:none}}
 .tile small{{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:4px}}
 .tile.must{{grid-column:1/-1;min-height:96px;border:1px solid var(--gold);background:linear-gradient(160deg,#3a1d26,#22111a)}}
 .panel{{display:none}}
@@ -136,6 +137,18 @@ P=page('Партнёрам ЛэшФая', 'Выбери раздел. Внутр
 open('index.html', 'w', encoding='utf-8').write(P)
 open('partner.html', 'w', encoding='utf-8').write(P)
 open('info.html', 'w', encoding='utf-8').write(page('Участницам ЛэшФая', 'Всё важное о конференции в одном месте. Выбери раздел 👇',
-    f'<div class="grid">{tiles(C)}</div>', C, 'Вопросы о конференции: <a href="https://t.me/dima_golubar" target="_blank">https://t.me/dima_golubar</a> 💎'))
+    '<a class="paybtn" href="https://pay.lashfaya.ru" target="_blank">💳 Страница оплаты и доплаты</a>' + f'<div class="grid">{tiles(C)}</div>', C, 'Вопросы о конференции: <a href="https://t.me/dima_golubar" target="_blank">https://t.me/dima_golubar</a> 💎'))
 open('about.html', 'w', encoding='utf-8').write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>ЛэшФая</title>')
 print(len(A), len(B), len(C), 'tiles')
+
+# зеркало на lashfaya.vercel.app: участницы на главной, партнёры на /partner
+import os, shutil
+M = '../lashfaya'
+if os.path.isdir(M + '/.git'):
+    shutil.copy('info.html', M + '/index.html')
+    for f in ['info.html', 'partner.html', 'example-badge.jpg', 'certificate-1000.png', 'vercel.json']:
+        if os.path.exists(f):
+            shutil.copy(f, M + '/' + f)
+    shutil.copytree('img', M + '/img', dirs_exist_ok=True)
+    open(M + '/pay.html', 'w', encoding='utf-8').write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=https://pay.lashfaya.ru"><title>Оплата ЛэшФая</title><a href="https://pay.lashfaya.ru">Перейти к оплате</a>')
+    print('mirrored to lashfaya')
