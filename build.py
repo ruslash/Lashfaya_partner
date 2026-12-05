@@ -51,31 +51,37 @@ def sections(src, prefix):
             out.append(f'<div class="lbl">{html.escape(ct.strip())}</div>'
                        f'<button class="cp" onclick="cp(this)">📋 Скопировать</button>'
                        f'<div class="post">{body(cb, raw)}</div>')
+        link = ''
+        if ' -> ' in title:
+            title, link = title.split(' -> ', 1)
         emoji, _, name = title.partition(' ')
-        res.append((f'{prefix}{i}', emoji, name, ''.join(out)))
+        res.append((f'{prefix}{i}', emoji, name, ''.join(out), link.strip()))
     return res
 
 
 A = sections(open('content.md', encoding='utf-8').read(), 'm')
 B = sections(open('about.md', encoding='utf-8').read(), 'c')
+C = sections(open('uch.md', encoding='utf-8').read(), 'u')
 
 
 def tiles(lst):
-    return ''.join(f'<a class="tile{" must" if "Обязательно" in n else ""}" href="#{sid}"><span class="e">{e}</span><span class="t">{html.escape(n)}</span></a>'
-                   for sid, e, n, _ in lst)
+    return ''.join(f'<a class="tile{" must" if "Обязательно" in n or lk else ""}" href="{lk or "#" + sid}"><span class="e">{e}</span><span class="t">{html.escape(n)}{"<small>Зови коллег и получай выплаты →</small>" if lk else ""}</span></a>'
+                   for sid, e, n, _, lk in lst)
 
 
 BACK = '<a class="back" href="#">← Ко всем разделам</a>'
 panels = ''.join(f'<section class="panel" id="{sid}">{BACK}<h2>{e} {html.escape(n)}</h2>{content}{BACK}</section>'
-                 for sid, e, n, content in A + B)
+                 for sid, e, n, content, lk in A + B + C if not lk)
 
 CONTACTS = ('<div class="contacts">📢 Официальный Телеграм-канал: <a href="https://t.me/lashfaya" target="_blank">t.me/lashfaya</a><br>'
             '🌐 Сайт: <a href="http://lashfire.tilda.ws/" target="_blank">lashfire.tilda.ws</a><br>'
             '💬 Связь с нами: <a href="https://t.me/dima_golubar" target="_blank">https://t.me/dima_golubar</a></div>')
 
-page = f'''<!doctype html>
+def page(title, sub, groups, panel_list, foot='Вопросы по партнёрской программе: напиши «ПАРТНЁР» <a href="https://t.me/dima_golubar" target="_blank">https://t.me/dima_golubar</a> 💎'):
+    panels = ''.join(f'<section class="panel" id="{sid}">{BACK}<h2>{e} {html.escape(n)}</h2>{content}{BACK}</section>' for sid, e, n, content, lk in panel_list if not lk)
+    return f'''<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Партнёрам ЛэшФая</title>
+<title>{title} · ЛэшФая</title>
 <style>
 :root{{--bg:#140a0c;--card:#22131a;--ink:#f6ece4;--mute:#bfa89a;--gold:#d9b273;--line:#3a2229}}
 *{{box-sizing:border-box}}
@@ -90,6 +96,7 @@ h3{{color:var(--gold);font-size:15px;text-transform:uppercase;letter-spacing:.12
 .tile{{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:112px;background:linear-gradient(160deg,#2c1820,#1d0f14);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.3}}
 .tile:active{{border-color:var(--gold)}}
 .tile .e{{font-size:28px}}
+.tile small{{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:4px}}
 .tile.must{{grid-column:1/-1;min-height:96px;border:1px solid var(--gold);background:linear-gradient(160deg,#3a1d26,#22111a)}}
 .panel{{display:none}}
 body.open .home{{display:none}}
@@ -106,16 +113,13 @@ a{{color:var(--gold)}}
 .foot{{text-align:center;color:var(--mute);font-size:13px;margin-top:40px}}
 </style></head><body><div class="wrap">
 <div class="home">
-<div class="hero"><div class="k">ЛэшФая 2027 · 14-15 января · Москва</div><h1>Партнёрам ЛэшФая</h1>
-<p>Выбери раздел. Внутри тексты с кнопкой «Скопировать»: выделения сохранятся.</p></div>
+<div class="hero"><div class="k">ЛэшФая 2027 · 14-15 января · Москва</div><h1>{title}</h1>
+<p>{sub}</p></div>
 {CONTACTS}
-<h3>Материалы для приглашения</h3>
-<div class="grid">{tiles(A)}</div>
-<h3>Информация о конференции</h3>
-<div class="grid">{tiles(B)}</div>
+<div style="height:16px"></div>{groups}
 </div>
 {panels}
-<div class="foot">Вопросы по партнёрской программе: напиши «ПАРТНЁР» <a href="https://t.me/dima_golubar" target="_blank">https://t.me/dima_golubar</a> 💎</div>
+<div class="foot">{foot}</div>
 </div>
 <script>
 function route(){{var id=location.hash.slice(1);var on=false;document.querySelectorAll('.panel').forEach(function(p){{var s=p.id===id;p.classList.toggle('show',s);if(s)on=true}});
@@ -127,6 +131,9 @@ function sel(el){{var r=document.createRange();r.selectNodeContents(el);var s=wi
 function cp(b){{if(b.classList.contains('ok'))return;var el=b.nextElementSibling;if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){{navigator.clipboard.write([new ClipboardItem({{'text/html':new Blob([el.innerHTML],{{type:'text/html'}}),'text/plain':new Blob([el.innerText],{{type:'text/plain'}})}})]).then(function(){{done(b)}},function(){{sel(el);done(b)}})}}else{{sel(el);done(b)}}}}
 </script></body></html>
 '''
-open('index.html', 'w', encoding='utf-8').write(page)
+open('index.html', 'w', encoding='utf-8').write(page('Партнёрам ЛэшФая', 'Выбери раздел. Внутри тексты с кнопкой «Скопировать»: выделения сохранятся.',
+    f'<h3>Материалы для приглашения</h3><div class="grid">{tiles(A)}</div><h3>Информация о конференции</h3><div class="grid">{tiles(B)}</div>', A + B))
+open('uchastnicam.html', 'w', encoding='utf-8').write(page('Участницам ЛэшФая', 'Всё важное о конференции в одном месте. Выбери раздел 👇',
+    f'<div class="grid">{tiles(C)}</div>', C, 'Вопросы о конференции: <a href="https://t.me/dima_golubar" target="_blank">https://t.me/dima_golubar</a> 💎'))
 open('about.html', 'w', encoding='utf-8').write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>ЛэшФая</title>')
-print(len(A), len(B), 'tiles')
+print(len(A), len(B), len(C), 'tiles')
