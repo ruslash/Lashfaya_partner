@@ -17,6 +17,8 @@ def fmt(s, raw=False):
         return s
     s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
     s = re.sub(r'(?<![\w/])_(.+?)_(?![\w])', r'<i>\1</i>', s)
+    s = re.sub(r'(</b>|</i>) ', r'\1&nbsp;', s)
+    s = re.sub(r' (<b>|<i>)', r'&nbsp;\1', s)
     return s
 
 
