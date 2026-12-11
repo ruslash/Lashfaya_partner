@@ -59,7 +59,7 @@ _Совет: если едете из другого города, берите 
 
 ## 💬 Связь
 @info
-👥 Чат спикеров: https://t.me/+4FARnIcRocA4ZD
+👥 Чат спикеров: https://t.me/+4FARnIcRocA4ZDQy
 
 По всем вопросам пишите Дмитрию: https://t.me/dima_golubar
 
