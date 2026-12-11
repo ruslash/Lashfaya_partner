@@ -67,6 +67,23 @@ A = sections(open('content.md', encoding='utf-8').read(), 'm')
 B = sections(open('about.md', encoding='utf-8').read(), 'c')
 C = sections(open('uch.md', encoding='utf-8').read(), 'u')
 
+def program_md():
+    src = open('../lashf_posts/program.py', encoding='utf-8').read()
+    ns = {}
+    exec(src[:src.index('\nimport os')], ns)
+    out = []
+    for day, (end, items) in ns['DAYS'].items():
+        lines = [f'🗓 **{day}**']
+        for t, typ, title, desc, who, note in items:
+            if typ == 'talk':
+                lines.append(f'**{t}** {title}' + (f' · _{who}_' if who else ''))
+            else:
+                lines.append(f'{t} ☕ {title}')
+        lines.append(f'{end} окончание дня')
+        out.append('\n'.join(lines))
+    return '\n\n'.join(out)
+D = sections(open('spk.md', encoding='utf-8').read().replace('{PROGRAM}', program_md()), 's')
+
 
 def tiles(lst):
     return ''.join(f'<a class="tile{" must" if "Обязательно" in n or lk else ""}" href="{lk or "#" + sid}"><span class="e">{e}</span><span class="t">{html.escape(n)}{"<small>Зови коллег и получай выплаты →</small>" if lk else ""}</span></a>'
@@ -144,6 +161,8 @@ open('index.html', 'w', encoding='utf-8').write(P)
 open('partner.html', 'w', encoding='utf-8').write(P)
 open('info.html', 'w', encoding='utf-8').write(page('Участницам ЛэшФая', 'Всё важное о конференции в одном месте. Выбери раздел 👇',
     '<a class="paybtn" href="https://pay.lashfaya.ru" target="_blank">💳 Страница оплаты и доплаты</a>' + f'<div class="grid">{tiles(C)}</div>', C, 'Вопросы о конференции: <a href="https://t.me/dima_golubar" target="_blank">https://t.me/dima_golubar</a> 💎'))
+open('spikeram.html', 'w', encoding='utf-8').write(page('Спикерам ЛэшФая', 'Всё для спикеров ЛэшФая 2027 в одном месте. Выберите раздел 👇',
+    f'<div class="grid">{tiles(D)}</div>', D, 'Вопросы: <a href="https://t.me/dima_golubar" target="_blank">https://t.me/dima_golubar</a> 💎'))
 open('about.html', 'w', encoding='utf-8').write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>ЛэшФая</title>')
 print(len(A), len(B), len(C), 'tiles')
 
@@ -152,7 +171,7 @@ import os, shutil
 M = '../lashfaya'
 if os.path.isdir(M + '/.git'):
     shutil.copy('info.html', M + '/index.html')
-    for f in ['info.html', 'partner.html', 'example-badge.jpg', 'certificate-1000.png', 'vercel.json']:
+    for f in ['info.html', 'partner.html', 'spikeram.html', 'example-badge.jpg', 'certificate-1000.png', 'vercel.json']:
         if os.path.exists(f):
             shutil.copy(f, M + '/' + f)
     shutil.copytree('img', M + '/img', dirs_exist_ok=True)
